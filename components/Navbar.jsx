@@ -1,8 +1,19 @@
+"use client"
 import React from 'react'
 import Link from 'next/link'
+import { useSession, signIn, signOut } from "next-auth/react"
 
 
 const Navbar = () => {
+  const {data:session}=useSession();
+   if (session) {
+    return (
+      <>
+        Signed in as {session.user.email} <br />
+        <button onClick={() => signOut()}>Sign out</button>
+      </>
+    )
+  }
   return (
     <nav className="bg-blue-950  text-white flex h-20 items-center px-4 justify-between">
       <div className="logo flex items-center justify-center text-3xl font-bold " >
