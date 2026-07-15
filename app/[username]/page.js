@@ -1,8 +1,9 @@
 import React from 'react'
 
-const Username = ({params}) => {
+const Username = async ({params}) => {
+  const resolvedParams = await params;
   return (
-    <div className='text-white'>{params.Username}</div>
+    <div className='text-white'>{resolvedParams.username}</div>
   )
 }
 
