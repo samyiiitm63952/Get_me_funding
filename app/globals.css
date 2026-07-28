@@ -1,1 +1,4 @@
 @import "tailwindcss";
+.iteminv{
+    filter: invert(0.9);
+}

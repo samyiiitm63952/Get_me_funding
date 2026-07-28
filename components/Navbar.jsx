@@ -21,7 +21,7 @@ const Navbar = () => {
       <Link href='/'>
       <div className="logo flex items-center justify-center text-3xl font-bold " >
         <span>
-          <img src="/tea.gif" width={50} alt="" />
+          <img src="/tea.gif" className='iteminv' width={50} alt="" />
           
         </span>
         Get Me A Funding</div></Link>
