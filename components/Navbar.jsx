@@ -45,11 +45,9 @@ const Navbar = () => {
                 <Link href="/dashboard" className="inline-flex items-center w-full p-2 hover:bg-slate-700 hover:text-white rounded-lg transition-colors">Dashboard</Link>
               </li>
               <li>
-                <Link href="/settings" className="inline-flex items-center w-full p-2 hover:bg-slate-700 hover:text-white rounded-lg transition-colors">Settings</Link>
+                <Link href={`/${session.user.name}`} className="inline-flex items-center w-full p-2 hover:bg-slate-700 hover:text-white rounded-lg transition-colors">Your Page</Link>
               </li>
-              <li>
-                <Link href="/earnings" className="inline-flex items-center w-full p-2 hover:bg-slate-700 hover:text-white rounded-lg transition-colors">Earnings</Link>
-              </li>
+              
               <li>
                 <button onClick={() => { signOut() }} className="inline-flex items-center w-full p-2 text-left hover:bg-slate-700 hover:text-white rounded-lg transition-colors cursor-pointer">Sign out</button>
               </li>

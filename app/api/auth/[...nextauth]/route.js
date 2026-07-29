@@ -12,30 +12,30 @@ const handler = NextAuth({
       clientId: process.env.GITHUB_ID,
       clientSecret: process.env.GITHUB_SECRET,
     }),
-    
+
     // ...add more providers here
   ],
   callbacks: {
-    async signIn({ user, account, profile, email, credentials }) {
-      if(account.provider == "github"){ // connect to data base
+    async signIn({ user, account, profile }) {
+      if (account.provider == "github") { // connect to data base
         //check if user already in db
         await connectDB()
-        const currentUser = await user.findOne({email:email});
-        if(!currentUser){
+        const currentUser = await User.findOne({ email: user.email });
+        if (!currentUser) {
           const newUser = new User({
-            email:email,
-            username : email.split("@")[0],
+            email: user.email,
+            username: user.email.split("@")[0],
           })
           await newUser.save()
-          return true;
         }
+        return true; // always return true for existing users too
       }
     },
-    async session({session,user,token}){
-      const dbuser = await User.find({email:session.user.email})
-      session.user.name = dbUser.username
+    async session({ session, user, token }) {
+      const dbuser = await User.findOne({ email: session.user.email })
+      session.user.name = dbuser.username
       return session
     },
   }
 })
-export {handler as GET, handler as POST}
+export { handler as GET, handler as POST }
