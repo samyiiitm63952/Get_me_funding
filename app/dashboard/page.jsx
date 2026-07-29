@@ -1,18 +1,21 @@
 "use client"
 import React from 'react'
-import {useRouter} from "next/navigation"
-import { signIn,signOut,useSession } from 'next-auth/react'
+import { useRouter } from "next/navigation"
+import DashboardComponent from '@/components/Dashboard'
+import { useSession } from 'next-auth/react'
 
-const Dashboard = () => {
-    const {data:session} = useSession();
+const DashboardPage = () => {
+    const { data: session } = useSession();
     const router = useRouter();
-    if(!session){
+
+    if (!session) {
         router.push('/login')
+        return null
     }
-    
-  return (
-    <div>dashboard</div>
-  )
+
+    return (
+        <div><DashboardComponent /></div>
+    )
 }
 
-export default Dashboard
+export default DashboardPage

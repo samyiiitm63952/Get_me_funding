@@ -47,7 +47,7 @@ const Username = async ({ params }) => {
           <input type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Name' />
           <input type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Message' />
           <input type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Amount' />
-          <button type="button" class="text-white mt-2 w-1/6 rounded-2xl self-center bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-6 py-3 text-center leading-5">Pay</button>
+          <button type="button" className="text-white mt-2 w-1/6 rounded-2xl self-center bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-6 py-3 text-center leading-5">Pay</button>
           
          </div>
          <div className='mt-4 flex gap-4 justify-center'>
