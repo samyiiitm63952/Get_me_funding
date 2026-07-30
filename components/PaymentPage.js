@@ -12,31 +12,36 @@ const PaymentPage = ({username}) => {
      }
 
   const pay = async (amount) => {
-    let a = await initiate(amount,session?.user.name,paymentform)
-    let orderId = a.id
-    var options = {
-        "key":process.env.NEXT_PUBLIC_KEY_ID, // Enter the Key ID generated from the Dashboard
-        "amount": amount, 
-        "currency": "INR",
-        "name": "Buy me a coffee", //your business name
-        "description": "Test Transaction",
-        "image": "https://example.com/your_logo",
-        "order_id": orderId, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
-        "callback_url": "http://localhost:3000/api/razorpay",
-        "prefill": { //We recommend using the prefill parameter to auto-fill customer's contact information especially their phone number
-            "name": "<name>", //your customer's name
-            "email": "<email>",
-            "contact": "<phone>" //Provide the customer's phone number for better conversion rates 
-        },
-        "notes": {
-            "address": "Razorpay Corporate Office"
-        },
-        "theme": {
-            "color": "#3399cc"
-        }
-    };
-    var rzp1 = new Razorpay(options);
-    rzp1.open();
+    try {
+      let a = await initiate(amount, username, paymentform)
+      let orderId = a.id
+      var options = {
+          "key": process.env.NEXT_PUBLIC_KEY_ID,
+          "amount": amount,
+          "currency": "INR",
+          "name": "Buy me a coffee",
+          "description": "Test Transaction",
+          "image": "https://example.com/your_logo",
+          "order_id": orderId,
+          "callback_url": "http://localhost:3000/api/razorpay",
+          "prefill": {
+              "name": "<name>",
+              "email": "<email>",
+              "contact": "<phone>"
+          },
+          "notes": {
+              "address": "Razorpay Corporate Office"
+          },
+          "theme": {
+              "color": "#3399cc"
+          }
+      };
+      var rzp1 = new Razorpay(options);
+      rzp1.open();
+    } catch (err) {
+      console.error("Payment error:", err)
+      alert("Payment failed: " + err.message)
+    }
   }
 
   return (
@@ -88,7 +93,7 @@ const PaymentPage = ({username}) => {
           <input  onChange={handlechange} value={paymentform.name} name = "name" type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Name' />
           <input onChange={handlechange} value={paymentform.message} name = "message" type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Message' />
           <input  onChange={handlechange} value={paymentform.amount} name = "amount" type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Amount' />
-          <button type="button" className="text-white mt-2 w-1/6 rounded-2xl self-center bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-6 py-3 text-center leading-5">Pay</button>
+          <button type="button" onClick={()=>pay(paymentform.amount * 100)} className="text-white mt-2 w-1/6 rounded-2xl self-center bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-6 py-3 text-center leading-5">Pay</button>
           
          </div>
          <div className='mt-4 flex gap-4 justify-center'>
