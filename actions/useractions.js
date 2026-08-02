@@ -32,14 +32,40 @@ export const initiate = async (amount, to_username, paymentform) => {
     return x;
 }
 
-export const fetchuser = async (email) => {
+// Used by PaymentPage — lookup by username (from URL)
+export const fetchuser = async (username) => {
     await connectDB();
-    const user = await User.findOne({ email });
+    const u = await User.findOne({ username: username });
+    if (!u) return null;
+    let user = u.toObject({ flattenObjectIds: true })
     return user;
 }
 
-export const updateProfile = async (data, email) => {
+// Used by Dashboard — lookup by email (from session)
+export const fetchuserByEmail = async (email) => {
     await connectDB();
-    await User.findOneAndUpdate({ email }, data);
-    return { success: true };
+    const u = await User.findOne({ email: email });
+    if (!u) return null;
+    let user = u.toObject({ flattenObjectIds: true })
+    return user;
+}
+
+export const updateProfile = async (data, oldeusername) => {
+    await connectDB();
+    let ndata = Object.fromEntries(data);
+    // if the username is being updated, check if username is available
+    if(oldusername !== ndata.username){
+        let u = await User.findOne({username:oldusername});
+        if(u){
+            return {error:"Username alredy exists"}
+        }
+    }
+    await User.updateOne({email:ndata.email },ndata);
+}
+
+export const fetchpayments = async(username)=>{
+    await connectDB();
+    //find all payments by decreasign order of amount and flatten object ids
+    let p = await Payment.find({to_user:username}).sort({amount:-1}).lean()
+    return p;
 }

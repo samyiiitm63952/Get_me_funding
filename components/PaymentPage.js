@@ -3,12 +3,30 @@ import React,{useState} from 'react'
 import Script from 'next/script'
 import { initiate } from '@/actions/useractions'
 import { useSession } from 'next-auth/react'
+import { fetchuser } from '@/actions/useractions'
+import { fetchpayments } from '@/actions/useractions'
+import { useEffect } from 'react'
+
 const PaymentPage = ({username}) => {
     const {data:session} = useSession()
      const [paymentform , setPaymentform] = useState({})
+     const [currentUser, setcurrentUser] = useState({})
+      const [Payments, setPayments] = useState([])
+
+      useEffect(() => {
+        getdata()
+      }, [])
+      
 
      const handlechange = (e)=>{
         setPaymentform({...paymentform,[e.target.name]:e.target.value})
+     }
+     const getdata = async (params)=>{
+      let u = await fetchuser(username);
+      setcurrentUser(u);
+      let dbpayments  = await fetchpayments(username);
+      setPayments(dbpayments);
+      console.log(u,dbpayments)
      }
 
   const pay = async (amount) => {
@@ -70,21 +88,14 @@ const PaymentPage = ({username}) => {
           { /*Show list of all the supporters as a leaderboard*/}
           <h2 className='text-2xl font-bold pb-5' >Supporters</h2>
           <ul className='mx-5 text-lg'>
-            <li className='my-2 flex gap-2 items-center '>
+            {Payments.map((p,i)=>{
+               return <li className='my-2 flex gap-2 items-center '>
               <img width={32} src="avatar.gif" alt="" />
-              Shubham donated <span className='font-bold'>$30</span> with a message "Donation with lots of 😊"</li>
-              <li className='my-2 flex gap-2 items-center '>
-              <img width={32} src="avatar.gif" alt="" />
-              Shubham donated <span className='font-bold'>$30</span> with a message "Donation with lots of 😊"</li>
-              <li className='my-2 flex gap-2 items-center '>
-              <img width={32} src="avatar.gif" alt="" />
-              Shubham donated <span className='font-bold'>$30</span> with a message "Donation with lots of 😊"</li>
-              <li className='my-2 flex gap-2 items-center '>
-              <img width={32} src="avatar.gif" alt="" />
-              Shubham donated <span className='font-bold'>$30</span> with a message "Donation with lots of 😊"</li>
-              <li className='my-2 flex gap-2 items-center '>
-              <img width={32} src="avatar.gif" alt="" />
-              Shubham donated <span className='font-bold'>$30</span> with a message "Donation with lots of 😊"</li>
+              {p.name} donated <span className='font-bold'>{p.amount}</span>with a message "{p.message}"</li>
+            })
+              
+            }
+            
           </ul>
         </div>
         <div className="makepayment bg-slate-900 rounded-2xl p-10 w-1/2">

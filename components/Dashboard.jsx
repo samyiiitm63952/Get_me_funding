@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { useSession } from "next-auth/react"
 import { useRouter } from 'next/navigation'
-import { fetchuser, updateProfile } from '@/actions/useractions'
+import { fetchuserByEmail, updateProfile } from '@/actions/useractions'
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { Bounce } from 'react-toastify';
@@ -25,7 +25,7 @@ const Dashboard = () => {
 
 
     const getData = async () => {
-        let u = await fetchuser(session.user.email)
+        let u = await fetchuserByEmail(session.user.email)
         setform(u)
     }
 
