@@ -8,47 +8,38 @@ import 'react-toastify/dist/ReactToastify.css';
 import { Bounce } from 'react-toastify';
 
 const Dashboard = () => {
-    const { data: session, update } = useSession()
+    const { data: session, status, update } = useSession()
     const router = useRouter()
     const [form, setform] = useState({})
 
     useEffect(() => {
-        console.log(session)
-
+        if (status === 'loading') return;  // wait — session not resolved yet
         if (!session) {
             router.push('/login')
+        } else {
+            getData();
         }
-        else {
-            getData()
-        }
-    }, [session])  // Fixed: added session as dependency
+    }, [session, status])
 
 
-    const getData = async () => {
-        let u = await fetchuserByEmail(session.user.email)
-        setform(u)
-    }
+   const getData = async ()=>{
+        let u = await fetchuserByEmail(session.user.email);
+        setform(u);
+   }
 
     const handleChange = (e) => {
         setform({ ...form, [e.target.name]: e.target.value })
     }
 
     const handleSubmit = async (e) => {
-        e.preventDefault()
-        let res = await updateProfile(form, session.user.email)
-        if (res.success) {
-            toast.success('Profile updated successfully!', {
-                position: "top-right",
-                autoClose: 3000,
-                transition: Bounce,
-            })
-        } else {
-            toast.error('Failed to update profile.', {
-                position: "top-right",
-                autoClose: 3000,
-                transition: Bounce,
-            })
-        }
+       e.preventDefault();
+       let result = await updateProfile(new FormData(e.target), session.user.name);
+       if (result?.error) {
+           toast.error(result.error, { transition: Bounce })
+       } else {
+           await update();
+           toast.success('Profile Updated!', { transition: Bounce })
+       }
     }
 
 

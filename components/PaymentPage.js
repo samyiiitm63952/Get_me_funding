@@ -9,7 +9,7 @@ import { useEffect } from 'react'
 
 const PaymentPage = ({username}) => {
     const {data:session} = useSession()
-     const [paymentform , setPaymentform] = useState({})
+     const [paymentform , setPaymentform] = useState({name: '', message: '', amount: ''})
      const [currentUser, setcurrentUser] = useState({})
       const [Payments, setPayments] = useState([])
 
@@ -34,7 +34,7 @@ const PaymentPage = ({username}) => {
       let a = await initiate(amount, username, paymentform)
       let orderId = a.id
       var options = {
-          "key": process.env.NEXT_PUBLIC_KEY_ID,
+          "key": currentUser.razorpayid,
           "amount": amount,
           "currency": "INR",
           "name": "Buy me a coffee",
@@ -68,9 +68,9 @@ const PaymentPage = ({username}) => {
 
    
     <div className='cover w-full bg-red-200 relative'>
-      <img className='object-cover w-full h-[350]' src="/cover.avif" alt="" />
+      <img className='object-cover w-full h-[350px]' src={currentUser.coverpic || "/cover.avif"} alt="cover" />
       <div className="pfp absolute bottom-[-34%] right-[43.5%]">
-        <img className='w-[240px] h-[240px] object-cover rounded-full' src="https://static.vecteezy.com/system/resources/thumbnails/050/393/628/small/cute-curious-gray-and-white-kitten-in-a-long-shot-photo.jpg" alt="" />
+        <img className='w-[240px] h-[240px] object-cover rounded-full' src={currentUser.profilepic || "https://static.vecteezy.com/system/resources/thumbnails/050/393/628/small/cute-curious-gray-and-white-kitten-in-a-long-shot-photo.jpg"} alt="profile" />
       </div>
 
     </div>
@@ -88,10 +88,11 @@ const PaymentPage = ({username}) => {
           { /*Show list of all the supporters as a leaderboard*/}
           <h2 className='text-2xl font-bold pb-5' >Supporters</h2>
           <ul className='mx-5 text-lg'>
-            {Payments.map((p,i)=>{
-               return <li className='my-2 flex gap-2 items-center '>
+            {Payments.length == 0 && <li>No payments yet</li>}
+            {Payments.map((p, i) => {
+               return <li key={p._id || i} className='my-2 flex gap-2 items-center '>
               <img width={32} src="avatar.gif" alt="" />
-              {p.name} donated <span className='font-bold'>{p.amount}</span>with a message "{p.message}"</li>
+              {p.name} donated <span className='font-bold'>{p.amount}</span> with a message "{p.message}"</li>
             })
               
             }
@@ -104,7 +105,7 @@ const PaymentPage = ({username}) => {
           <input  onChange={handlechange} value={paymentform.name} name = "name" type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Name' />
           <input onChange={handlechange} value={paymentform.message} name = "message" type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Message' />
           <input  onChange={handlechange} value={paymentform.amount} name = "amount" type="text" className='w-full p-3 rounded-lg bg-slate-800 ' placeholder='Enter Amount' />
-          <button type="button" onClick={()=>pay(paymentform.amount * 100)} className="text-white mt-2 w-1/6 rounded-2xl self-center bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-6 py-3 text-center leading-5">Pay</button>
+          <button type="button" onClick={()=>pay(paymentform.amount * 100)} className="text-white mt-2 w-1/6 rounded-2xl self-center bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-base text-sm px-6 py-3 text-center leading-5 disabled:from-slate-500" disabled={paymentform.name?.length<3 || paymentform.message?.length<5} >Pay</button>
           
          </div>
          <div className='mt-4 flex gap-4 justify-center'>
