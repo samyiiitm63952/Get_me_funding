@@ -17,9 +17,9 @@ const Navbar = () => {
   //   )
   // }
   return (
-    <nav className="bg-blue-950  text-white flex h-20 items-center px-4 justify-between">
+    <nav className="bg-blue-950  text-white flex md:h-20 items-center flex-col md:flex-row  px-5 md:px-0 justify-between ">
       <Link href='/'>
-      <div className="logo flex items-center justify-center text-3xl font-bold " >
+      <div className="logo flex items-center justify-center md:text-3xl font-bold text-xl" >
         <span>
           <img src="/tea.gif" className='iteminv' width={50} alt="" />
           

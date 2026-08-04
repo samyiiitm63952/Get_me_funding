@@ -75,6 +75,6 @@ export const updateProfile = async (data, oldusername) => {
 export const fetchpayments = async(username)=>{
     await connectDB();
     //find all payments by decreasign order of amount and flatten object ids
-    let p = await Payment.find({to_user:username,done:true}).sort({amount:-1}).lean()
+    let p = await Payment.find({to_user:username,done:true}).sort({amount:-1}).limit(10).lean()
     return p;
 }

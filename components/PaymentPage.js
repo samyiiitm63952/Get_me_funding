@@ -53,7 +53,7 @@ const PaymentPage = ({ username }) => {
     setcurrentUser(u);
     let dbpayments = await fetchpayments(username);
     setPayments(dbpayments);
-    console.log(u, dbpayments)
+
   }
 
   const pay = async (amount) => {
@@ -126,7 +126,7 @@ const PaymentPage = ({ username }) => {
         <div className="payment w-[80%] mt-4 pt-4 flex gap-3">
           <div className="supporter bg-slate-900 rounded-2xl p-10  w-1/2 ">
             { /*Show list of all the supporters as a leaderboard*/}
-            <h2 className='text-2xl font-bold pb-5' >Supporters</h2>
+            <h2 className='text-2xl font-bold pb-5' >Top 10 Supporters</h2>
             <ul className='mx-5 text-lg'>
               {Payments.length == 0 && <li>No payments yet</li>}
               {Payments.map((p, i) => {

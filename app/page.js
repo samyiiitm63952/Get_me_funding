@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
+export const metadata = {
+  title: 'Home | Get Me A Funding',
+  description: 'A crowdfunding platform for creators. Get funded by your fans and followers.',
+};
+
 export default function Home() {
   return (
     <>

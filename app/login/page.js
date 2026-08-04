@@ -11,7 +11,7 @@ const Login = () => {
     }
   return (
     <div className='text-white py-14 container mx-auto '>
-        <h2 className='text-center font-bold text-3xl'>Login/SignUP to Get your fans to support you </h2>
+        <h2 className='text-center font-bold text-3xl'>Login/SignUP to Get Started </h2>
         
         <div className="social-login-buttons"></div>
         
