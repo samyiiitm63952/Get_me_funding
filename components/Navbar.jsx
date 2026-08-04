@@ -17,9 +17,9 @@ const Navbar = () => {
   //   )
   // }
   return (
-    <nav className="bg-blue-950  text-white flex md:h-20 items-center flex-col md:flex-row  px-5 md:px-0 justify-between ">
+    <nav className="bg-blue-950 text-white flex flex-col md:flex-row md:h-20 items-center px-5 py-3 md:py-0 md:px-6 justify-between gap-2 md:gap-0">
       <Link href='/'>
-      <div className="logo flex items-center justify-center md:text-3xl font-bold text-xl" >
+      <div className="logo flex items-center justify-center text-xl md:text-3xl font-bold" >
         <span>
           <img src="/tea.gif" className='iteminv' width={50} alt="" />
           
@@ -39,7 +39,7 @@ const Navbar = () => {
             <svg className="w-4 h-4 ms-1.5 -me-0.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m19 9-7 7-7-7" /></svg>
           </button>
 
-          <div id="dropdown" className={`z-10 ${showdropdown?"":"hidden"} absolute right-26 top-16 bg-slate-800 border border-slate-700 rounded-xl shadow-xl w-48 text-white`}>
+          <div id="dropdown" className={`z-10 ${showdropdown?"":"hidden"} absolute right-0 top-12 md:right-26 md:top-16 bg-slate-800 border border-slate-700 rounded-xl shadow-xl w-48 text-white`}>
             <ul className="p-2 text-sm font-medium" aria-labelledby="dropdownDefaultButton">
               <li>
                 <Link href="/dashboard" className="inline-flex items-center w-full p-2 hover:bg-slate-700 hover:text-white rounded-lg transition-colors">Dashboard</Link>
