@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <div className="flex justify-center flex-col text-white items-center gap-4 h-[44vh] ">
-        <div className="font-bold  flex gap-2 text-5xl justify-center items-center ">Buy me a Chai <span><img src="/tea.gif" className="iteminv" width={80} /></span>
+        <div className="font-bold  flex md:gap-2 md:text-5xl justify-center gap-6 items-center text-xl">Buy me a Chai <span><img src="/tea.gif" className="iteminv" width={80} /></span>
         </div>
 
         <p>
