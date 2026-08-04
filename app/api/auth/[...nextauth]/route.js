@@ -32,8 +32,11 @@ const handler = NextAuth({
       }
     },
     async session({ session, user, token }) {
+      await connectDB()
       const dbuser = await User.findOne({ email: session.user.email })
-      session.user.name = dbuser.username
+      if (dbuser) {
+        session.user.name = dbuser.username
+      }
       return session
     },
   }

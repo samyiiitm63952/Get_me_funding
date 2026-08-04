@@ -10,7 +10,10 @@ import User from "@/app/models/User"
 
 export const initiate = async (amount, to_username, paymentform) => {
     await connectDB();
-    var instance = new Razorpay({ key_id: process.env.KEY_ID, key_secret: process.env.KEY_SECRET })
+    let dbUser = await User.findOne({username: to_username});
+    const secret = dbUser.razorpaysecret
+    const id = dbUser.razorpayid
+    var instance = new Razorpay({ key_id: id, key_secret: secret })
 
     // instance.orders.create({
     //     amount: 50000,
@@ -59,8 +62,14 @@ export const updateProfile = async (data, oldusername) => {
         if(u){
             return {error:"Username already exists"}
         }
+        // $set ensures only provided fields are updated — not a full document replace
+        await User.updateOne({email:ndata.email }, { $set: ndata });
+        // Migrate all old payments to the new username
+        await Payment.updateMany({to_user:oldusername},{ $set: {to_user:ndata.username}})
     }
-    await User.updateOne({email:ndata.email }, ndata);
+    else{
+        await User.updateOne({email:ndata.email }, { $set: ndata });
+    }
 }
 
 export const fetchpayments = async(username)=>{

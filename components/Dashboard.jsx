@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useSession } from "next-auth/react"
 import { useRouter } from 'next/navigation'
 import { fetchuserByEmail, updateProfile } from '@/actions/useractions'
@@ -11,6 +11,9 @@ const Dashboard = () => {
     const { data: session, status, update } = useSession()
     const router = useRouter()
     const [form, setform] = useState({})
+    // Stores the username last confirmed saved in DB.
+    // useRef so it is NOT affected by handleChange when the user types a new username.
+    const savedUsername = useRef('')
 
     useEffect(() => {
         if (status === 'loading') return;  // wait — session not resolved yet
@@ -22,9 +25,11 @@ const Dashboard = () => {
     }, [session, status])
 
 
-   const getData = async ()=>{
+   const getData = async () => {
         let u = await fetchuserByEmail(session.user.email);
         setform(u);
+        // Pin the DB username so handleChange can't overwrite it
+        savedUsername.current = u?.username || '';
    }
 
     const handleChange = (e) => {
@@ -33,11 +38,16 @@ const Dashboard = () => {
 
     const handleSubmit = async (e) => {
        e.preventDefault();
-       let result = await updateProfile(new FormData(e.target), session.user.name);
+       // savedUsername.current = the username from DB before the user typed anything
+       // form.username would already be the NEW value due to handleChange — so we can't use it
+       const oldUsername = savedUsername.current;
+       let result = await updateProfile(new FormData(e.target), oldUsername);
        if (result?.error) {
            toast.error(result.error, { transition: Bounce })
        } else {
            await update();
+           // Refresh form + pin new username so the next save is correct too
+           await getData();
            toast.success('Profile Updated!', { transition: Bounce })
        }
     }
